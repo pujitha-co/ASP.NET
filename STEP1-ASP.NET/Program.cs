@@ -27,9 +27,41 @@ if (app.Environment.IsDevelopment())
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "Employee API v1");
     });
 }
-app.UseMiddleware<ExceptionMiddleware>();
+//app.UseMiddleware<ExepectionMiddleware>();
 
-app.UseMiddleware<LoggingMiddleware>();
+//app.UseMiddleware<LoggingMiddleware>();
+
+//  Logging Middleware
+app.Use(async (context, next) =>
+{
+    Console.WriteLine("Logging Middleware Started");
+
+    Console.WriteLine("HTTP Method: " +
+        context.Request.Method);
+
+    Console.WriteLine("Request URL: " +
+        context.Request.Path);
+
+    await next();
+
+    Console.WriteLine("Logging Middleware Completed");
+});
+
+//Authentication Middleware
+app.Use(async (context, next) =>
+{
+    Console.WriteLine("Authentication Middleware");
+
+    await next();
+});
+
+//Authorization Middleware(Demo only)
+app.Use(async (context, next) =>
+{
+    Console.WriteLine("Authorization Middleware");
+
+    await next();
+});
 
 app.UseHttpsRedirection();
 
