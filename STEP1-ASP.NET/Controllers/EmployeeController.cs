@@ -10,62 +10,57 @@ namespace EmployeeManagementAPI.Controllers
     [Route("api/[controller]")]
 
 
-    public class PracticeController : ControllerBase
+   
+    public class EmployeeController : ControllerBase
     {
-        private readonly HttpClient _client;
-
-        public PracticeController(HttpClient client)
+        [HttpGet]
+        public IActionResult GetEmployees()
         {
-            _client = client;
+            var employees = new List<Employee>
+            {
+                new Employee
+                {
+                    Id = 1,
+                    Name = "Pujitha",
+                    Department = "IT",
+                    Salary = 45000
+                },
+
+                new Employee
+                {
+                    Id = 2,
+                    Name = "Rahul",
+                    Department = "HR",
+                    Salary = 35000
+                }
+            };
+
+            return Ok(employees);
         }
 
-        // 1. HttpClient
-        [HttpGet("external-users")]
-        public async Task<IActionResult> GetExternalUsers()
+        [HttpGet("{id}")]
+        public IActionResult GetEmployeeById(int id)
         {
-            var response = await _client.GetAsync(
-                "https://dummyjson.com/users");
-
-            if (!response.IsSuccessStatusCode)
+            if (id <= 0)
             {
-                return StatusCode((int)response.StatusCode);
+                return BadRequest("Invalid Employee ID");
             }
 
-            var data = await response.Content.ReadAsStringAsync();
+            var employee = new Employee
+            {
+                Id = id,
+                Name = "Pujitha",
+                Department = "IT",
+                Salary = 45000
+            };
 
-            return Content(data, "application/json");
+            return Ok(employee);
         }
 
-        // 2. HttpRequest
-        [HttpGet("request-info")]
-        public IActionResult GetRequestInfo()
+        [HttpGet("error")]
+        public IActionResult GetError()
         {
-            var method = HttpContext.Request.Method;
-
-            var path = HttpContext.Request.Path;
-
-            var city = HttpContext.Request.Query["city"];
-
-            return Ok(new
-            {
-                Method = method,
-                Path = path,
-                City = city.ToString()
-            });
-        }
-
-        // 3. HttpResponse
-        [HttpGet("response-info")]
-        public IActionResult GetResponseInfo()
-        {
-            HttpContext.Response.Headers["Company"] =
-                "ABC Technologies";
-
-            return Ok(new
-            {
-                Message = "Response sent successfully",
-                Status = 200
-            });
+            throw new Exception("Something went wrong!");
         }
     }
 }

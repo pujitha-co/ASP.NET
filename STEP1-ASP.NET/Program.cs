@@ -1,5 +1,6 @@
 using EmployeeManagementAPI.Services;
 using STEP1_ASP.NET.Interface;
+using STEP1_ASP.NET.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +27,9 @@ if (app.Environment.IsDevelopment())
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "Employee API v1");
     });
 }
+app.UseMiddleware<ExceptionMiddleware>();
+
+app.UseMiddleware<LoggingMiddleware>();
 
 app.UseHttpsRedirection();
 
