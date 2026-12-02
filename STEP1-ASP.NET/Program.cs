@@ -27,7 +27,7 @@ if (app.Environment.IsDevelopment())
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "Employee API v1");
     });
 }
-//app.UseMiddleware<ExepectionMiddleware>();
+
 
 //app.UseMiddleware<LoggingMiddleware>();
 
@@ -36,11 +36,9 @@ app.Use(async (context, next) =>
 {
     Console.WriteLine("Logging Middleware Started");
 
-    Console.WriteLine("HTTP Method: " +
-        context.Request.Method);
+    Console.WriteLine("HTTP Method: " +context.Request.Method);
 
-    Console.WriteLine("Request URL: " +
-        context.Request.Path);
+    Console.WriteLine("Request URL: " +context.Request.Path);
 
     await next();
 
